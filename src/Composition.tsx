@@ -1,25 +1,40 @@
-import { CalculateMetadataFunction, Composition } from "remotion";
+import { AbsoluteFill, Composition, interpolate, useCurrentFrame } from "remotion";
 
-type Props = {};
+export const MyComponent: React.FC = () => {
+  const frame = useCurrentFrame();
+  const opacity = interpolate(frame, [0, 15], [0, 1], {
+    extrapolateRight: "clamp",
+  });
 
-const calculateMetadata: CalculateMetadataFunction<Props> = () => {
-  return {};
-};
-
-export const MyComposition = () => {
   return (
-    <Composition
-      id="MyComp"
-      component={MyComponent}
-      durationInFrames={60}
-      fps={30}
-      width={1080}
-      height={1920}
-      calculateMetadata={calculateMetadata}
-    />
+    <AbsoluteFill
+      style={{
+        backgroundColor: "black",
+        justifyContent: "center",
+        alignItems: "center",
+      }}
+    >
+      <h1
+        style={{
+          color: "white",
+          fontSize: 96,
+          fontFamily: "sans-serif",
+          opacity,
+        }}
+      >
+        Hola mundo
+      </h1>
+    </AbsoluteFill>
   );
 };
 
-export const MyComponent: React.FC<Props> = () => {
-  return null;
-};
+export const MyComposition = () => (
+  <Composition
+    id="MyComp"
+    component={MyComponent}
+    durationInFrames={900}
+    fps={30}
+    width={1080}
+    height={1920}
+  />
+);
